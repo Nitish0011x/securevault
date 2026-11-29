@@ -1,0 +1,16 @@
+{
+  "name": "securevault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DigiLocker-style encrypted document vault: Node API + React UI",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "setup": "npm --prefix client install",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "test": "npm --prefix server test",
+    "e2e": "npm --prefix client run build:offline && node --disable-warning=ExperimentalWarning client/tools/e2e.mjs"
+  }
+}

@@ -1,0 +1,19 @@
+# docker compose up --build        -> http://localhost:4000
+# Create a .env next to this file first (see .env.example). MASTER_KEY is mandatory.
+services:
+  securevault:
+    build: .
+    ports:
+      - "4000:4000"
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /data
+      # Plain-http local testing only. Remove this behind HTTPS so cookies are Secure.
+      COOKIE_SECURE: "false"
+    volumes:
+      - vault-data:/data
+    restart: unless-stopped
+
+volumes:
+  vault-data:
